@@ -58,22 +58,22 @@ echo %CWD%
 set REL_BUILD=out\Release
 set DBG_BUILD=out\Debug
 
-copy /Y "%REL_BUILD%\libnode22.dll" "%STAGE_REL%\lib\libnode22.dll" >nul
-copy /Y "%REL_BUILD%\libnode22.lib" "%STAGE_REL%\lib\libnode22.lib" >nul
-copy /Y "%REL_BUILD%\libnode22.pdb" "%STAGE_REL%\lib\libnode22.pdb" >nul
+copy /Y "%REL_BUILD%\libnode24.dll" "%STAGE_REL%\lib\libnode24.dll" >nul
+copy /Y "%REL_BUILD%\libnode24.lib" "%STAGE_REL%\lib\libnode24.lib" >nul
+copy /Y "%REL_BUILD%\libnode24.pdb" "%STAGE_REL%\lib\libnode24.pdb" >nul
 
-copy /Y "%DBG_BUILD%\libnode22.dll" "%STAGE_DBG%\lib\libnode22.dll" >nul
-copy /Y "%DBG_BUILD%\libnode22.lib" "%STAGE_DBG%\lib\libnode22.lib" >nul
-copy /Y "%DBG_BUILD%\libnode22.pdb" "%STAGE_DBG%\lib\libnode22.pdb" >nul
+copy /Y "%DBG_BUILD%\libnode24.dll" "%STAGE_DBG%\lib\libnode24.dll" >nul
+copy /Y "%DBG_BUILD%\libnode24.lib" "%STAGE_DBG%\lib\libnode24.lib" >nul
+copy /Y "%DBG_BUILD%\libnode24.pdb" "%STAGE_DBG%\lib\libnode24.pdb" >nul
 
 echo Create tar.xz packages if tar (bsdtar) is available
 where tar >nul 2>nul
 if %ERRORLEVEL% EQU 0 (
     echo Creating archives...
-    tar -cJf "%STAGE_ROOT%\libnode22-release.tar.xz" -C "%STAGE_REL%" .
-    tar -cJf "%STAGE_ROOT%\libnode22-debug.tar.xz"   -C "%STAGE_DBG%" .
-    echo Done: %STAGE_ROOT%\libnode22-release.tar.xz
-    echo Done: %STAGE_ROOT%\libnode22-debug.tar.xz
+    tar -cJf "%STAGE_ROOT%\libnode24-release.tar.xz" -C "%STAGE_REL%" .
+    tar -cJf "%STAGE_ROOT%\libnode24-debug.tar.xz"   -C "%STAGE_DBG%" .
+    echo Done: %STAGE_ROOT%\libnode24-release.tar.xz
+    echo Done: %STAGE_ROOT%\libnode24-debug.tar.xz
 ) else (
     echo WARN: 'tar' not found. Skipping archive creation. Artifacts left in:
     echo   %STAGE_REL%
