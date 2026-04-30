@@ -1,0 +1,8 @@
+services:
+  builder:
+    image: registry-internal.fivem.net/cfx/fivem/fivem-builder-linux-alpine:latest
+    working_dir: /app
+    volumes:
+      - .:/app
+    stdin_open: true
+    tty: true
