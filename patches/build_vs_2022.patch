@@ -1,8 +1,8 @@
-diff --git forkSrcPrefix/vcbuild.bat forkDstPrefix/vcbuild.bat
-index 428577c5c3d1e9ab55285d7d985fc06ec0ac1dd4..562588ade19d7688a5fd260a38b9ecff10a537bb 100644
---- forkSrcPrefix/vcbuild.bat
-+++ forkDstPrefix/vcbuild.bat
-@@ -283,11 +283,11 @@ goto exit
+diff --git a/vcbuild.bat b/vcbuild.bat
+index 28494815df1..917d58742e3 100644
+--- a/vcbuild.bat
++++ b/vcbuild.bat
+@@ -393,17 +393,20 @@ goto exit
  
  @rem Visual Studio v17.10 has a bug that causes the build to fail.
  @rem Check if the version is v17.10 and exit if it is.
@@ -19,3 +19,23 @@ index 428577c5c3d1e9ab55285d7d985fc06ec0ac1dd4..562588ade19d7688a5fd260a38b9ecff
  
  @rem check if the clang-cl build is requested
  if not defined clang_cl goto clang-skip
+ @rem x64 is hard coded as it is used for both cross and native compilation.
+ set "clang_path=%VCINSTALLDIR%\Tools\Llvm\x64\bin\clang.exe"
+-for /F "tokens=3" %%i in ('"%clang_path%" --version') do (
++if not exist "%clang_path%" if defined LLVMInstallDir set "clang_path=%LLVMInstallDir%\bin\clang.exe"
++if not exist "%clang_path%" set "clang_path=%ProgramFiles%\LLVM\bin\clang.exe"
++if not exist "%clang_path%" goto clang-not-found
++for /F "tokens=3" %%i in ('""%clang_path%" --version"') do (
+     set clang_version=%%i
+     goto clang-found
+ )
+@@ -413,6 +416,9 @@ echo Failed to find Clang compiler in %clang_path%.
+ goto exit
+ 
+ :clang-found
++for %%d in ("%clang_path%") do set "clang_bin_dir=%%~dpd"
++for %%d in ("%clang_bin_dir%..") do set "LLVMInstallDir=%%~fd"
++set "LLVMToolsVersion=%clang_version%"
+ echo Found Clang version %clang_version%
+ set configure_flags=%configure_flags% --clang-cl=%clang_version%
+ 

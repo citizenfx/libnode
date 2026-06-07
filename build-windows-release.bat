@@ -4,6 +4,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 rem Enter the Node source folder
 pushd node
 
+set "config_flags=%config_flags% --v8-disable-temporal-support"
+
 rem Apply local patches, if any
 for %%f in (../patches/*.patch) do (
     echo Applying %%f...
@@ -46,9 +48,9 @@ echo Locate built artifacts and copy/rename to expected names
 echo %CWD%
 set REL_BUILD=out\Release
 
-copy /Y "%REL_BUILD%\libnode22.dll" "%STAGE_REL%\lib\libnode22.dll" >nul
-copy /Y "%REL_BUILD%\libnode22.lib" "%STAGE_REL%\lib\libnode22.lib" >nul
-copy /Y "%REL_BUILD%\libnode22.pdb" "%STAGE_REL%\lib\libnode22.pdb" >nul
+copy /Y "%REL_BUILD%\libnode26.dll" "%STAGE_REL%\lib\libnode26.dll" >nul
+copy /Y "%REL_BUILD%\libnode26.lib" "%STAGE_REL%\lib\libnode26.lib" >nul
+copy /Y "%REL_BUILD%\libnode26.pdb" "%STAGE_REL%\lib\libnode26.pdb" >nul
 
 popd
 echo Windows Node build and packaging completed.

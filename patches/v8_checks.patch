@@ -1,0 +1,13 @@
+diff --git a/configure.py b/configure.py
+index d2655517912..a167a8a6cc3 100755
+--- a/configure.py
++++ b/configure.py
+@@ -2150,7 +2150,7 @@ def configure_library(lib, output, pkgname=None):
+ 
+ 
+ def configure_v8(o, configs):
+-  set_configuration_variable(configs, 'v8_enable_v8_checks', release=0, debug=1)
++  set_configuration_variable(configs, 'v8_enable_v8_checks', release=1, debug=1)
+ 
+   o['variables']['v8_enable_webassembly'] = 0 if options.v8_lite_mode else 1
+   o['variables']['v8_enable_javascript_promise_hooks'] = 1

@@ -1,6 +1,6 @@
 services:
   builder:
-    image: registry-internal.fivem.net/cfx/fivem/fivem-builder-linux-alpine:latest
+    image: registry-internal.fivem.net/framework/alpine-musl-clang-toolchain/alpine-musl-clang-toolchain:latest
     working_dir: /app
     volumes:
       - .:/app

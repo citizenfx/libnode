@@ -4,6 +4,8 @@ setlocal EnableExtensions EnableDelayedExpansion
 rem Enter the Node source folder
 pushd node
 
+set "config_flags=%config_flags% --v8-disable-temporal-support"
+
 rem Apply local patches, if any
 for %%f in (../patches/*.patch) do (
     echo Applying %%f...
@@ -58,22 +60,22 @@ echo %CWD%
 set REL_BUILD=out\Release
 set DBG_BUILD=out\Debug
 
-copy /Y "%REL_BUILD%\libnode22.dll" "%STAGE_REL%\lib\libnode22.dll" >nul
-copy /Y "%REL_BUILD%\libnode22.lib" "%STAGE_REL%\lib\libnode22.lib" >nul
-copy /Y "%REL_BUILD%\libnode22.pdb" "%STAGE_REL%\lib\libnode22.pdb" >nul
+copy /Y "%REL_BUILD%\libnode26.dll" "%STAGE_REL%\lib\libnode26.dll" >nul
+copy /Y "%REL_BUILD%\libnode26.lib" "%STAGE_REL%\lib\libnode26.lib" >nul
+copy /Y "%REL_BUILD%\libnode26.pdb" "%STAGE_REL%\lib\libnode26.pdb" >nul
 
-copy /Y "%DBG_BUILD%\libnode22.dll" "%STAGE_DBG%\lib\libnode22.dll" >nul
-copy /Y "%DBG_BUILD%\libnode22.lib" "%STAGE_DBG%\lib\libnode22.lib" >nul
-copy /Y "%DBG_BUILD%\libnode22.pdb" "%STAGE_DBG%\lib\libnode22.pdb" >nul
+copy /Y "%DBG_BUILD%\libnode26.dll" "%STAGE_DBG%\lib\libnode26.dll" >nul
+copy /Y "%DBG_BUILD%\libnode26.lib" "%STAGE_DBG%\lib\libnode26.lib" >nul
+copy /Y "%DBG_BUILD%\libnode26.pdb" "%STAGE_DBG%\lib\libnode26.pdb" >nul
 
 echo Create tar.xz packages if tar (bsdtar) is available
 where tar >nul 2>nul
 if %ERRORLEVEL% EQU 0 (
     echo Creating archives...
-    tar -cJf "%STAGE_ROOT%\libnode22-release.tar.xz" -C "%STAGE_REL%" .
-    tar -cJf "%STAGE_ROOT%\libnode22-debug.tar.xz"   -C "%STAGE_DBG%" .
-    echo Done: %STAGE_ROOT%\libnode22-release.tar.xz
-    echo Done: %STAGE_ROOT%\libnode22-debug.tar.xz
+    tar -cJf "%STAGE_ROOT%\libnode26-release.tar.xz" -C "%STAGE_REL%" .
+    tar -cJf "%STAGE_ROOT%\libnode26-debug.tar.xz"   -C "%STAGE_DBG%" .
+    echo Done: %STAGE_ROOT%\libnode26-release.tar.xz
+    echo Done: %STAGE_ROOT%\libnode26-debug.tar.xz
 ) else (
     echo WARN: 'tar' not found. Skipping archive creation. Artifacts left in:
     echo   %STAGE_REL%

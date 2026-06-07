@@ -1,0 +1,13 @@
+diff --git a/deps/v8/src/flags/flag-definitions.h b/deps/v8/src/flags/flag-definitions.h
+index aab9435dbb5..4d6efd0f6fc 100644
+--- a/deps/v8/src/flags/flag-definitions.h
++++ b/deps/v8/src/flags/flag-definitions.h
+@@ -3275,7 +3275,7 @@ DEFINE_BOOL(rcs_cpu_time, false,
+ DEFINE_IMPLICATION(rcs_cpu_time, rcs)
+ 
+ // snapshot-common.cc
+-DEFINE_BOOL(verify_snapshot_checksum, DEBUG_BOOL,
++DEFINE_BOOL(verify_snapshot_checksum, true,
+             "Verify snapshot checksums when deserializing snapshots. Enable "
+             "checksum creation and verification for code caches. Enabled by "
+             "default in debug builds and once per process for Android.")
